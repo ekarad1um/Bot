@@ -1,0 +1,13 @@
+
+# OpenCode, which speaks ACP natively.
+[agent.opencode]
+command = ["opencode", "acp"]
+env = {}                            # keys its provider needs, e.g. ANTHROPIC_API_KEY = "env:ANTHROPIC_API_KEY"
+asks = false                        # true once OpenCode's own config asks before every action
+sandbox = false                     # no shell sandbox
+
+# Until OpenCode's config asks before every action, nothing here binds it, so this profile accepts what bot
+# otherwise refuses: untrusted input, private data and outbound effects together.
+[profile.default]
+agent = "opencode"
+accept_risk = true

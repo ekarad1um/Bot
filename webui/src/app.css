@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+:root {
+  /* The column all of it stands in: 42rem, and half a window wider than twice that, up to 64rem. */
+  --column: clamp(42rem, 50vw, 64rem);
+  /* The copy button's two faces, as masks: a class on it is the page's own, never the text's. */
+  --copy: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>');
+  --copied: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>');
+}
+
+/* Text stands in lines of 24 px, so that an icon beside a first line sits the same way everywhere. */
+body {
+  @apply bg-white text-[15px]/6 text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100;
+}
+
+/* What the keyboard is on shows it, unless the thing has a way of its own, as a field's border is. */
+@layer base {
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sky-600;
+  }
+}
+
+/* The page's own classes, in the layer a utility beside one of them overrides. */
+@layer components {
+  /*
+   * An entry's row: a gutter on each side for the icon of its path, and what it says between them. The icon is
+   * 14 px in a line of 24, so it sits 5 px down beside a first line, and 8 px more beside one inside a bubble.
+   */
+  .entry {
+    @apply grid grid-cols-[14px_minmax(0,1fr)_14px] items-start gap-x-2;
+  }
+
+  .path {
+    @apply mt-[5px] text-neutral-400;
+  }
+
+  /* An icon: a shape of `Icons.svelte`, 14 px unless its place says otherwise. */
+  .icon {
+    @apply size-3.5 shrink-0;
+  }
+
+  /* A control that keeps out of the way until it is pointed at. */
+  .quiet {
+    @apply text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-neutral-100;
+  }
+
+  /* The one filled control of a place: enter, send, stop. */
+  .solid {
+    @apply rounded-full bg-neutral-900 text-white disabled:opacity-30 dark:bg-neutral-100 dark:text-neutral-900;
+  }
+
+  /* A box that takes words: drawn lightly, a step darker while its words have the caret. */
+  .field {
+    @apply rounded-3xl border border-neutral-200 bg-transparent outline-none focus-within:border-neutral-300 dark:border-neutral-800 dark:focus-within:border-neutral-700;
+  }
+}
+
+/* The band over what was said under incognito: opaque, so the entries it spans show no seam between them. */
+.band {
+  background: color-mix(in oklab, var(--color-amber-400) 12%, var(--color-white));
+  @variant dark {
+    background: color-mix(in oklab, var(--color-amber-400) 10%, var(--color-neutral-950));
+  }
+}
+
+/*
+ * The editor's colors, each scheme's as the highlighter gives it, set by the page's own script: its policy lets
+ * no style be written inline. A run with none takes the text's own.
+ */
+.code span {
+  color: var(--light);
+  @variant dark {
+    color: var(--dark);
+  }
+}
+
+/* Marked-up text: what `markdown.ts` lets through, and nothing with a class of its own. */
+.md {
+  @apply break-words;
+
+  & :is(p, ul, ol, pre, blockquote, table, hr, h1, h2, h3, h4, h5, h6) {
+    margin-top: 0.7em;
+  }
+  & :is(h1, h2, h3, h4, h5, h6) {
+    @apply leading-snug font-semibold tracking-tight;
+    margin-top: 1.3em;
+  }
+  & > div:first-child > :first-child,
+  & :is(li, blockquote, td, th) > :first-child {
+    margin-top: 0;
+  }
+  & h1 {
+    font-size: 1.3em;
+  }
+  & h2 {
+    font-size: 1.15em;
+  }
+  & :is(ul, ol) {
+    @apply pl-5;
+  }
+  & ul {
+    @apply list-disc;
+  }
+  & ol {
+    @apply list-decimal;
+  }
+  & li {
+    margin-top: 0.25em;
+  }
+  & li::marker {
+    @apply text-neutral-400;
+  }
+  /* A task: its box stands where the bullet would. */
+  & li:has(> input) {
+    @apply -ml-5 list-none;
+  }
+  & input {
+    @apply mr-1.5 size-3.5 align-[-0.125em] accent-neutral-600;
+  }
+  & a {
+    @apply text-sky-700 underline decoration-sky-700/30 underline-offset-2 hover:decoration-current dark:text-sky-400;
+  }
+  & blockquote {
+    @apply border-l-2 border-neutral-300 pl-3 text-neutral-600 dark:border-neutral-700 dark:text-neutral-400;
+  }
+  & code {
+    @apply rounded bg-neutral-100 px-1 py-0.5 font-mono text-[0.875em] dark:bg-neutral-800;
+  }
+  /* The block does not scroll, so its language and its button stay put while its code does. */
+  & pre {
+    @apply relative rounded-lg bg-neutral-100 text-[13px] leading-normal dark:bg-neutral-900;
+  }
+  & pre code {
+    @apply block overflow-x-auto bg-transparent p-3 text-[1em];
+  }
+  /* Both level with the first line of the code: 12 px of space, then half a line of 19.5. */
+  & pre[data-lang]::before {
+    content: attr(data-lang);
+    @apply absolute top-2 right-9 h-7 bg-inherit px-1.5 text-[11px]/7 text-neutral-400 select-none;
+  }
+  & .copy {
+    @apply absolute top-2 right-2 size-7 rounded-md bg-inherit text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-100;
+    &::before {
+      content: "";
+      mask: var(--copy) center / 14px no-repeat;
+      @apply absolute inset-0 bg-current;
+    }
+    &.done::before {
+      mask-image: var(--copied);
+    }
+  }
+  & table {
+    @apply block w-max max-w-full border-collapse overflow-x-auto text-[0.93em];
+  }
+  & :is(th, td) {
+    @apply border border-neutral-200 px-2.5 py-1 text-left align-top dark:border-neutral-800;
+  }
+  & th {
+    @apply bg-neutral-50 font-medium dark:bg-neutral-900;
+  }
+  & hr {
+    @apply border-neutral-200 dark:border-neutral-800;
+    margin-block: 1.2em;
+  }
+}
+
+/* What the agent thought, where a thought is opened: the same marks, quieter. */
+.md.thought {
+  @apply text-[0.93em] text-neutral-600 dark:text-neutral-400;
+}

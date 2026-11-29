@@ -1,0 +1,14 @@
+
+# Codex through its ACP adapter, which needs Node.
+[agent.codex]
+command = ["codex-acp"]
+env = { OPENAI_API_KEY = "env:OPENAI_API_KEY" }  # or CODEX_API_KEY
+mode = "workspace-write"            # asks before leaving the workspace; shell sandbox without network
+asks = true
+sandbox = true
+
+# The workspace only: no untrusted input, no private data, no network from the shell.
+[profile.default]
+agent = "codex"
+allow = ["read", "search", "edit", "execute", "think", "other"]
+network = false

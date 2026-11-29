@@ -1,0 +1,17 @@
+
+# pi through its ACP adapter.
+# pi picks its own model: `defaultModel` in ~/.pi/agent/settings.json, else a Pro model for google.
+# It loads the bot's skills only in a folder it trusts: put {"<$BOT_HOME's real path>/workspace": true} in
+# ~/.pi/agent/trust.json, or add that entry to it.
+[agent.pi]
+command = ["pi-acp"]                # needs pi on PATH and Node 22
+env = { GEMINI_API_KEY = "env:GEMINI_API_KEY" }
+# thought_level = "low"             # over pi's defaultThinkingLevel, in the sessions the bot starts: off to max
+asks = false                        # sends no permission requests, so `allow` cannot bind it
+sandbox = false                     # no shell sandbox, so roots and `network` cannot bind it
+
+# Nothing here binds pi, so this profile accepts what bot otherwise refuses: untrusted input, private data and
+# outbound effects together. Run it where a container is its sandbox.
+[profile.dev]
+agent = "pi"
+accept_risk = true

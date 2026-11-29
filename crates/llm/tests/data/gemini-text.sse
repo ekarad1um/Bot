@@ -1,0 +1,8 @@
+data: {"choices":[{"delta":{"content":"The file","role":"assistant"},"index":0}],"created":1794550120,"id":"Zqn2av2qNaCrqtsP-Zm_yAg","model":"gemini-flash-latest","object":"chat.completion.chunk","usage":{"completion_tokens":2,"prompt_tokens":93,"total_tokens":95}}
+
+data: {"choices":[{"delta":{"content":" says:\n\n\"Buy milk. Call Mei on Friday.\"","role":"assistant"},"index":0}],"created":1794550120,"id":"Zqn2av2qNaCrqtsP-Zm_yAg","model":"gemini-flash-latest","object":"chat.completion.chunk","usage":{"completion_tokens":14,"prompt_tokens":93,"total_tokens":107}}
+
+data: {"choices":[{"delta":{"extra_content":{"google":{"thought_signature":"EmkKZwFpFH0TtJBDsmJz0wNw1IH2SUzfNl79kdHXGTPHKPJqoRG2um80iR1CUkAu/HYC7HJYWkjNJLaIjxnDGvetx7hwhn+RpUrW8ex68oLVxxKZ64N91O8esAcfgaaSEeI+ixNtGTx+/sc="}},"role":"assistant"},"finish_reason":"stop","index":0}],"created":1794550120,"id":"Zqn2av2qNaCrqtsP-Zm_yAg","model":"gemini-flash-latest","object":"chat.completion.chunk","usage":{"completion_tokens":14,"prompt_tokens":93,"total_tokens":107}}
+
+data: [DONE]
+

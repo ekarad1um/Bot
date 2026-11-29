@@ -1,0 +1,17 @@
+
+# Claude Code through its ACP adapter.
+[agent.claude]
+command = ["claude-agent-acp"]      # the standalone build, or ["npx", "@agentclientprotocol/claude-agent-acp"]
+# An API key, as subscription logins are not allowed. Auto memory is off: a task's new folder starts it empty,
+# and a git repository around the home would share it between tasks.
+env = { ANTHROPIC_API_KEY = "env:ANTHROPIC_API_KEY", CLAUDE_CODE_DISABLE_AUTO_MEMORY = "1" }
+mode = "default"                    # asks before acting
+# thought_level = "high"            # over Claude Code's own effort, in the sessions the bot starts: low to max
+asks = true
+sandbox = true                      # can run its shell without network
+
+# The workspace only: no untrusted input, no private data, no network from the shell.
+[profile.default]
+agent = "claude"
+allow = ["read", "search", "edit", "execute", "think", "other"]
+network = false

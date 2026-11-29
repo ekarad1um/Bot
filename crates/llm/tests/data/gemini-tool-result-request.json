@@ -1,0 +1,63 @@
+{
+  "model": "gemini-flash-latest",
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "reasoning_effort": "low",
+  "max_completion_tokens": 1024,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "read",
+        "description": "Read a text file.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You answer briefly."
+    },
+    {
+      "role": "user",
+      "content": "What does notes.txt say? Use the read tool."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "extra_content": {
+            "google": {
+              "thought_signature": "EmkKZwFpFH0TLhauVav5eZltDgB5XbnPImYXPOi2noDkfaoM4wV0zivfPqScDhdBnqSUs3MKAdEiLDPmeRGh8kyYT0kagBcA9ufbkBw11+k4rKvcdBnb2kp9PEMnleh3C21JcEd+eRAEbwE="
+            }
+          },
+          "function": {
+            "arguments": "{\"path\":\"notes.txt\"}",
+            "name": "read"
+          },
+          "id": "call_17017270467248660946",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_17017270467248660946",
+      "content": "Buy milk. Call Mei on Friday."
+    }
+  ]
+}

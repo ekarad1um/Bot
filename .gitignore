@@ -1,0 +1,7 @@
+/target/
+/webui/node_modules/
+/webui/dist/
+/webui/dist-measure/
+.DS_Store
+# Local notes, which may hold keys.
+/NOTES.md

@@ -1,0 +1,52 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.96"
+publish = false
+license = "MIT"
+
+# Exact versions, each released at least 14 days before it was pinned; scripts/age.sh checks the whole lock.
+[workspace.dependencies]
+anyhow = "=1.0.104"
+axum = { version = "=0.8.9", default-features = false, features = ["http1", "tokio", "ws"] }
+base64 = "=0.23.1"
+futures-util = { version = "=0.3.34", default-features = false, features = ["sink", "std"] }
+globset = "=0.4.21"
+grep-matcher = "=0.1.9"
+grep-regex = "=0.1.14"
+grep-searcher = "=0.1.17"
+ignore = "=0.4.34"
+image = { version = "=0.25.10", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
+jiff = { version = "=1.0.0", default-features = false, features = ["std", "tz-system", "tzdb-zoneinfo"] }
+nix = { version = "=0.32.0", default-features = false, features = ["signal"] }
+reqwest = { version = "=0.13.5", default-features = false, features = ["rustls-no-provider", "http2"] }
+ring = { version = "=0.17.14", default-features = false }
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+tokio = "=1.54.1"
+tokio-tungstenite = "=0.29.0"
+tokio-util = "=0.7.20"
+toml = "=1.2.1"
+ts-rs = { version = "=12.0.1", features = ["no-serde-warnings"] }
+
+acp = { path = "crates/acp" }
+agent = { path = "crates/agent" }
+llm = { path = "crates/llm" }
+tools = { path = "crates/tools" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

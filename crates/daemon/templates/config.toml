@@ -1,0 +1,38 @@
+# bot's configuration.
+# Secrets are never written here. `env:NAME` reads an environment variable;
+# `file:PATH` reads a file under this directory that only you can read.
+
+[hub]
+listen = "127.0.0.1:7878"           # loopback; put a TLS proxy in front for remote access
+origins = []                        # browser origins allowed besides the hub's own
+
+[main]                              # the agent you talk to
+roots = []                          # what it may read besides this directory, e.g. "~/Documents"
+
+# [supervisor]                      # what runs at once; a small board sets less
+# agents = 1                        # task agents at once: 4 unless set
+# pool = false                      # start no agent ahead of a task; by default one waits, using memory
+
+# Gemini through its OpenAI-compatible endpoint.
+[provider.gemini]
+dialect = "openai"
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
+api_key = "env:GEMINI_API_KEY"
+
+# The main agent's model. The dream, which files notes into memory, uses it too unless [slot.dream] is set.
+[slot.main]
+provider = "gemini"
+model = "gemini-flash-lite-latest"  # as accurate as Flash for the main agent, and faster
+effort = "low"
+image_effort = "medium"             # while a photo is in the conversation, as low makes it reason aloud
+
+[[channel]]
+name = "cli"                        # `bot chat`
+token = "file:secrets/cli.token"
+observe = true
+# medium = "chat"                   # how replies reach you here: speech | chat | mail
+
+[[channel]]
+name = "webui"
+token = "file:secrets/webui.token"
+observe = true

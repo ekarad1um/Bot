@@ -1,0 +1,404 @@
+{
+  "history": [
+    {
+      "channel": "cli",
+      "from": {
+        "owner": true
+      },
+      "id": "p1",
+      "parts": [
+        {
+          "text": "What is this?"
+        },
+        {
+          "image": {
+            "mime": "image/png",
+            "path": "inbox/63ef318d96b5d0d0ceba6e04a4e622b1.png"
+          }
+        }
+      ],
+      "seq": 1,
+      "ts": "2026-11-17T23:01:00Z",
+      "type": "input"
+    },
+    {
+      "cause": {
+        "kind": "input",
+        "ref": "p1"
+      },
+      "seq": 3,
+      "to": "cli",
+      "ts": "2026-11-17T23:03:00Z",
+      "turn": 3,
+      "type": "turn"
+    },
+    {
+      "inputs": [
+        1
+      ],
+      "seq": 4,
+      "turn": 3,
+      "type": "joined"
+    },
+    {
+      "parts": [
+        {
+          "thinking": "A photo of a fern."
+        },
+        {
+          "text": "A fern."
+        }
+      ],
+      "seq": 5,
+      "turn": 3,
+      "type": "step"
+    },
+    {
+      "reason": "completed",
+      "seq": 6,
+      "text": "A fern.",
+      "turn": 3,
+      "type": "done"
+    },
+    {
+      "channel": "cli",
+      "from": {
+        "owner": true
+      },
+      "id": "p2",
+      "parts": [
+        {
+          "text": "What do my notes say?"
+        }
+      ],
+      "seq": 7,
+      "ts": "2026-11-17T23:07:00Z",
+      "type": "input"
+    },
+    {
+      "cause": {
+        "kind": "input",
+        "ref": "p2"
+      },
+      "seq": 8,
+      "to": "cli",
+      "ts": "2026-11-17T23:08:00Z",
+      "turn": 8,
+      "type": "turn"
+    },
+    {
+      "inputs": [
+        7
+      ],
+      "seq": 9,
+      "turn": 8,
+      "type": "joined"
+    },
+    {
+      "parts": [
+        {
+          "thinking": "Two files may hold them."
+        },
+        {
+          "text": "Reading your notes…"
+        },
+        {
+          "call": {
+            "brief": "{\"path\":\"notes.txt\"}",
+            "id": "c1",
+            "name": "read"
+          }
+        },
+        {
+          "call": {
+            "brief": "{\"path\":\"old-notes.txt\"}",
+            "id": "c2",
+            "name": "read"
+          }
+        }
+      ],
+      "seq": 10,
+      "turn": 8,
+      "type": "step"
+    },
+    {
+      "parts": [
+        {
+          "ended": {
+            "brief": "Buy milk.\n",
+            "id": "c1",
+            "ok": true
+          }
+        },
+        {
+          "ended": {
+            "brief": "Cannot open old-notes.txt: no such file or directory.",
+            "id": "c2",
+            "ok": false
+          }
+        }
+      ],
+      "seq": 11,
+      "turn": 8,
+      "type": "step"
+    },
+    {
+      "parts": [
+        {
+          "text": "They say: buy milk."
+        }
+      ],
+      "seq": 12,
+      "turn": 8,
+      "type": "step"
+    },
+    {
+      "reason": "completed",
+      "seq": 13,
+      "text": "Reading your notes…\n\nThey say: buy milk.",
+      "turn": 8,
+      "type": "done"
+    },
+    {
+      "on": true,
+      "seq": 14,
+      "type": "incognito"
+    },
+    {
+      "on": false,
+      "seq": 15,
+      "type": "incognito"
+    }
+  ],
+  "live": [
+    {
+      "channel": "cli",
+      "from": {
+        "owner": true
+      },
+      "id": "p1",
+      "parts": [
+        {
+          "text": "What is this?"
+        },
+        {
+          "image": {
+            "mime": "image/png",
+            "path": "inbox/63ef318d96b5d0d0ceba6e04a4e622b1.png"
+          }
+        }
+      ],
+      "seq": 1,
+      "ts": "2026-11-17T23:01:00Z",
+      "type": "input"
+    },
+    {
+      "cause": {
+        "kind": "input",
+        "ref": "p1"
+      },
+      "seq": 3,
+      "to": "cli",
+      "ts": "2026-11-17T23:03:00Z",
+      "turn": 3,
+      "type": "turn"
+    },
+    {
+      "inputs": [
+        1
+      ],
+      "seq": 4,
+      "turn": 3,
+      "type": "joined"
+    },
+    {
+      "kind": "thinking",
+      "seg": 0,
+      "seq": 4,
+      "text": "A photo of a fern.",
+      "turn": 3,
+      "type": "delta"
+    },
+    {
+      "kind": "text",
+      "seg": 0,
+      "seq": 4,
+      "text": "A fern.",
+      "turn": 3,
+      "type": "delta"
+    },
+    {
+      "parts": [
+        {
+          "thinking": "A photo of a fern."
+        },
+        {
+          "text": "A fern."
+        }
+      ],
+      "seq": 5,
+      "turn": 3,
+      "type": "step"
+    },
+    {
+      "reason": "completed",
+      "seq": 6,
+      "text": "A fern.",
+      "turn": 3,
+      "type": "done"
+    },
+    {
+      "channel": "cli",
+      "from": {
+        "owner": true
+      },
+      "id": "p2",
+      "parts": [
+        {
+          "text": "What do my notes say?"
+        }
+      ],
+      "seq": 7,
+      "ts": "2026-11-17T23:07:00Z",
+      "type": "input"
+    },
+    {
+      "cause": {
+        "kind": "input",
+        "ref": "p2"
+      },
+      "seq": 8,
+      "to": "cli",
+      "ts": "2026-11-17T23:08:00Z",
+      "turn": 8,
+      "type": "turn"
+    },
+    {
+      "inputs": [
+        7
+      ],
+      "seq": 9,
+      "turn": 8,
+      "type": "joined"
+    },
+    {
+      "kind": "thinking",
+      "seg": 0,
+      "seq": 9,
+      "text": "Two files may hold them.",
+      "turn": 8,
+      "type": "delta"
+    },
+    {
+      "kind": "text",
+      "seg": 0,
+      "seq": 9,
+      "text": "Reading your notes…",
+      "turn": 8,
+      "type": "delta"
+    },
+    {
+      "parts": [
+        {
+          "thinking": "Two files may hold them."
+        },
+        {
+          "text": "Reading your notes…"
+        },
+        {
+          "call": {
+            "brief": "{\"path\":\"notes.txt\"}",
+            "id": "c1",
+            "name": "read"
+          }
+        },
+        {
+          "call": {
+            "brief": "{\"path\":\"old-notes.txt\"}",
+            "id": "c2",
+            "name": "read"
+          }
+        }
+      ],
+      "seq": 10,
+      "turn": 8,
+      "type": "step"
+    },
+    {
+      "parts": [
+        {
+          "ended": {
+            "brief": "Buy milk.\n",
+            "id": "c1",
+            "ok": true
+          }
+        },
+        {
+          "ended": {
+            "brief": "Cannot open old-notes.txt: no such file or directory.",
+            "id": "c2",
+            "ok": false
+          }
+        }
+      ],
+      "seq": 11,
+      "turn": 8,
+      "type": "step"
+    },
+    {
+      "kind": "text",
+      "seg": 1,
+      "seq": 11,
+      "text": "They say: buy milk.",
+      "turn": 8,
+      "type": "delta"
+    },
+    {
+      "parts": [
+        {
+          "text": "They say: buy milk."
+        }
+      ],
+      "seq": 12,
+      "turn": 8,
+      "type": "step"
+    },
+    {
+      "reason": "completed",
+      "seq": 13,
+      "text": "Reading your notes…\n\nThey say: buy milk.",
+      "turn": 8,
+      "type": "done"
+    },
+    {
+      "on": true,
+      "seq": 14,
+      "type": "incognito"
+    },
+    {
+      "parts": [
+        {
+          "text": "Incognito is on: nothing said from now on is noted or remembered, until /incognito off."
+        }
+      ],
+      "seq": 14,
+      "to": "webui",
+      "type": "message"
+    },
+    {
+      "on": false,
+      "seq": 15,
+      "type": "incognito"
+    },
+    {
+      "parts": [
+        {
+          "text": "Incognito is off: what is said from now on can be remembered."
+        }
+      ],
+      "seq": 15,
+      "to": "webui",
+      "type": "message"
+    }
+  ]
+}
